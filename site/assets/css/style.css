@@ -995,3 +995,6 @@ a.post:hover { background: var(--paper-hi); }
 [hidden] { display: none !important; }
 @media (min-width: 1024px) { .float { right: calc(var(--gutter) / 2 - 14px); right: max(4px, calc((100vw - 1376px) / 2 - 52px)); } }
 @media (max-width: 899.98px) { .pdp .gallery__main .art { aspect-ratio: 4 / 3 !important; } }
+.review__src { font: 500 var(--fs-micro)/1 var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--graphite); }
+.review__v { font: 900 clamp(3.5rem, 6vw, 5.5rem)/.8 var(--f-sans); font-stretch: 78%; letter-spacing: -.03em; }
+.review figcaption { border-top: 1px solid var(--rule); padding-top: 4px; }

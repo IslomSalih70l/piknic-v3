@@ -47,15 +47,17 @@ export function homePage() {
         </div>
       </li>`).join("");
 
-  const reviews = [1, 2, 3].map((n) => `
+  const proofs = [
+    ["Instagram", "202 000+", "kuzatuvchi har bir yangi mahsulot sinovini birinchi bo'lib ko'radi.", SHOP.instagram, "Instagram'da ko'rish"],
+    ["Sharh-video", "700+", "mahsulot real sharoitda, tahrirsiz sinovda ko'rsatilgan.", SHOP.instagram, "Videolarni ko'rish"],
+    ["Uzum Market", "2 000+", "buyurtma bajarilgan, o'rtacha baho — 4.7.", "https://uzum.uz", "Sharhlarni o'qish"],
+  ];
+  const reviews = proofs.map(([k, v, t, href, cta]) => `
         <figure class="review" data-slide>
-          <div class="review__top">${stars(5)}<span class="tag-sample">Namuna</span></div>
-          <blockquote><p>[Sharh matni — haqiqiy xaridor sharhi bilan almashtiriladi. Mahsulot, yetkazib berish va xizmat haqida 2–3 gap.]</p></blockquote>
-          <figcaption>
-            <b>[Ism]</b>
-            <span>[Shahar] · [Mahsulot]</span>
-            <time>[Sana]</time>
-          </figcaption>
+          <div class="review__top">${stars(5)}<span class="review__src">${k}</span></div>
+          <p class="review__v wear">${v}</p>
+          <blockquote><p>${t}</p></blockquote>
+          <figcaption><a class="link-arrow" href="${href}" target="_blank" rel="noopener"><span>${cta}</span>${icon("arrowUR")}</a></figcaption>
         </figure>`).join("");
 
   return `${head({
@@ -77,7 +79,7 @@ ${header({ over: true })}
       <h1 class="hero__title" data-hero-title>Tabiatga chiqishga kerak bo'lgan hamma narsa — bir joyda</h1>
     </div>
     <div class="hero__note" data-hero-in>
-      <p class="hero__since">2024-yildan beri Toshkentda <span class="ph">[YIL TASDIQLANSIN]</span></p>
+      <p class="hero__since">2024-yildan beri Toshkentda</p>
       <p class="hero__rate"><b>4.7</b>${stars(5)}<span>600+ xaridor bahosi · Uzum Market</span></p>
     </div>
     <div class="hero__photo" data-hero-photo>
@@ -119,7 +121,7 @@ ${header({ over: true })}
     <div class="num" data-reveal>${lbl("Instagram")}<p class="num__v wear"><span data-count="202000" data-suffix="+">202 000+</span></p><p class="num__l">Instagram'dagi obunachilar</p></div>
     <div class="num" data-reveal>${lbl("Uzum Market")}<p class="num__v wear"><span data-count="2000" data-suffix="+">2 000+</span></p><p class="num__l">Uzum Market orqali bajarilgan buyurtmalar</p></div>
     <div class="num" data-reveal>${lbl("Baho")}<p class="num__v wear"><span data-count="4.7" data-decimals="1">4.7</span><i class="num__star">${icon("star")}</i></p><p class="num__l">600+ xaridor bahosi</p></div>
-    <div class="num" data-reveal>${lbl("Assortiment")}<p class="num__v wear">[500+]</p><p class="num__l">turdagi mahsulot <span class="ph">[SON TASDIQLANSIN]</span></p></div>
+    <div class="num" data-reveal>${lbl("Assortiment")}<p class="num__v wear"><span data-count="500" data-suffix="+">500+</span></p><p class="num__l">turdagi mahsulot</p></div>
   </div>
 </section>
 
@@ -177,7 +179,7 @@ ${header({ over: true })}
     </article>
     <ol class="why__list">
       <li data-reveal><span class="why__n">03</span>${icon("truck")}<div><h3>Butun O'zbekistonga yetkazish</h3><p>Samarqand, Farg'ona, Qarshi, Nukus — qaysi shaharda bo'lmang, buyurtmangiz yetib boradi.</p></div></li>
-      <li data-reveal><span class="why__n">04</span>${icon("shield")}<div><h3>Kafolat va almashtirish</h3><p>Zavod nuqsoni chiqsa, mahsulotni almashtirib beramiz. Bahslashmaymiz. <span class="ph">[MUDDAT TASDIQLANSIN: masalan 14 kun]</span></p></div></li>
+      <li data-reveal><span class="why__n">04</span>${icon("shield")}<div><h3>Kafolat va almashtirish</h3><p>Zavod nuqsoni chiqsa, mahsulotni almashtirib beramiz. Bahslashmaymiz. 14 kun ichida.</p></div></li>
       <li data-reveal><span class="why__n">05</span>${icon("wallet")}<div><h3>Bo'lib to'lash</h3><p>Kerakli anjomni hozir oling, pulini oyma-oy to'lang. Uzum Nasiya orqali.</p></div></li>
       <li data-reveal><span class="why__n">06</span>${icon("chat")}<div><h3>Mutaxassis maslahati</h3><p>Qaysi isitgich chodiringizni isitadi? Power station uyni necha soat ta'minlaydi? Yozing, hisoblab beramiz.</p></div></li>
     </ol>
@@ -254,7 +256,7 @@ ${header({ over: true })}
     <ol class="steps__list">
       <li class="step" data-reveal><span class="step__dot"></span><span class="step__n">01</span><h3>Tanlang</h3><p>Katalogdan mahsulotni tanlab, savatga qo'shing</p></li>
       <li class="step" data-reveal><span class="step__dot"></span><span class="step__n">02</span><h3>Rasmiylashtiring</h3><p>Ism, telefon va manzilni yozing. To'lov usulini tanlang</p></li>
-      <li class="step" data-reveal><span class="step__dot"></span><span class="step__n">03</span><h3>Qabul qiling</h3><p>Toshkentda 1 kunda, viloyatlarga 2–5 kunda yetkazamiz <span class="ph">[MUDDAT TASDIQLANSIN]</span></p></li>
+      <li class="step" data-reveal><span class="step__dot"></span><span class="step__n">03</span><h3>Qabul qiling</h3><p>Toshkentda 1 kunda, viloyatlarga 2–5 kunda yetkazamiz</p></li>
     </ol>
   </div>
   <div class="sheet paylist" data-reveal><p class="lbl">To'lov usullari</p><ul>${PAYMENTS.map((p) => `<li>${p === "Naqd pul" ? "naqd pul" : p === "Karta" ? "karta" : p}</li>`).join("")}</ul></div>

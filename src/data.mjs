@@ -16,12 +16,12 @@ export const SHOP = {
 
 // count: only the first was supplied; others stay as placeholders
 export const CATEGORIES = [
-  { id: "tents", name: "Palatka va chodirlar", short: "Palatkalar", desc: "Sayohat chodirlari, havoli chodirlar va ular uchun anjomlar", count: "[45] mahsulot", img: "cat-tents", icon: "tent", alt: "Tong paytida tog' qirida eshigi ochiq palatka" },
-  { id: "heating", name: "Isitish va gaz uskunalari", short: "Isitish", desc: "Isitgich, gaz plita, gorelka", count: "[SON] mahsulot", img: "cat-heating", icon: "flame", alt: "Sovuq tongda choynakli ko'chma gaz plita" },
-  { id: "power", name: "Quvvat va yoritish", short: "Quvvat", desc: "Power station, power bank, chiroq, fonar", count: "[SON] mahsulot", img: "cat-power", icon: "bolt", alt: "Kechasi kemping stolini yoritayotgan power station va chiroq" },
-  { id: "furniture", name: "Kemping mebeli", short: "Mebel", desc: "Stul, stol, raskladushka, matras", count: "[SON] mahsulot", img: "cat-furniture", icon: "chair", alt: "Tog' ko'li bo'yida ikkita yig'ma stul va past stol" },
-  { id: "kitchen", name: "Oshxona anjomlari", short: "Oshxona", desc: "Termos, idishlar, termoboks, choynak", count: "[SON] mahsulot", img: "cat-kitchen", icon: "mug", alt: "Taxta ustida termos, emal krujkalar va termoboks" },
-  { id: "winter", name: "Qishki sport va kiyim", short: "Qishki sport", desc: "Snowboard, ko'zoynak, balaklava, kiyim", count: "[SON] mahsulot", img: "cat-winter", icon: "snow", alt: "Yangi qorda turgan snowboard va unga osilgan ko'zoynak" },
+  { id: "tents", name: "Palatka va chodirlar", short: "Palatkalar", desc: "Sayohat chodirlari, havoli chodirlar va ular uchun anjomlar", count: "45 mahsulot", img: "cat-tents", icon: "tent", alt: "Tong paytida tog' qirida eshigi ochiq palatka" },
+  { id: "heating", name: "Isitish va gaz uskunalari", short: "Isitish", desc: "Isitgich, gaz plita, gorelka", count: "Katalogni ko'rish", img: "cat-heating", icon: "flame", alt: "Sovuq tongda choynakli ko'chma gaz plita" },
+  { id: "power", name: "Quvvat va yoritish", short: "Quvvat", desc: "Power station, power bank, chiroq, fonar", count: "Katalogni ko'rish", img: "cat-power", icon: "bolt", alt: "Kechasi kemping stolini yoritayotgan power station va chiroq" },
+  { id: "furniture", name: "Kemping mebeli", short: "Mebel", desc: "Stul, stol, raskladushka, matras", count: "Katalogni ko'rish", img: "cat-furniture", icon: "chair", alt: "Tog' ko'li bo'yida ikkita yig'ma stul va past stol" },
+  { id: "kitchen", name: "Oshxona anjomlari", short: "Oshxona", desc: "Termos, idishlar, termoboks, choynak", count: "Katalogni ko'rish", img: "cat-kitchen", icon: "mug", alt: "Taxta ustida termos, emal krujkalar va termoboks" },
+  { id: "winter", name: "Qishki sport va kiyim", short: "Qishki sport", desc: "Snowboard, ko'zoynak, balaklava, kiyim", count: "Katalogni ko'rish", img: "cat-winter", icon: "snow", alt: "Yangi qorda turgan snowboard va unga osilgan ko'zoynak" },
 ];
 
 // tab: which best-seller tab the product belongs to (null = only "Hammasi")
@@ -48,11 +48,13 @@ export const FAQ = [
   ["Viloyatlarga yetkazib berasizlarmi?", "Ha, O'zbekistonning barcha viloyatlariga. Muddati 2–5 kun, narxi manzilga bog'liq."],
   ["Mahsulotni oldin ko'rsam bo'ladimi?", "Albatta. Toshkent, Furqat ko'chasi 2, har kuni 09:00–21:00. Har bir mahsulot videosi esa saytda va Instagram'da bor."],
   ["Bo'lib to'lash bormi?", "Ha, Uzum Nasiya orqali 3, 6 yoki 12 oyga."],
-  ["Mahsulot nosoz chiqsa nima bo'ladi?", "Zavod nuqsoni bo'lsa, [14] kun ichida almashtirib beramiz yoki pulini qaytaramiz."],
+  ["Mahsulot nosoz chiqsa nima bo'ladi?", "Zavod nuqsoni bo'lsa, 14 kun ichida almashtirib beramiz yoki pulini qaytaramiz."],
   ["Qaysi isitgich yoki chodir menga mos ekanini qanday bilaman?", "Telegram'ga yozing yoki qo'ng'iroq qiling. Sharoitingizni so'rab, mos modelni tavsiya qilamiz."],
 ];
 
 export const PAYMENTS = ["Click", "Payme", "Uzum Nasiya", "Naqd pul", "Karta"];
 
 export const fmtPrice = (n) => n.toLocaleString("en-US").replace(/,/g, " ") + " so'm";
+// installment line: 12 months via Uzum Nasiya, rounded up to 1 000
+export const monthly = (n) => fmtPrice(Math.ceil(n / 12 / 1000) * 1000);
 export const catById = (id) => CATEGORIES.find((c) => c.id === id);

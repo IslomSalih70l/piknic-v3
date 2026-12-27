@@ -1,4 +1,4 @@
-import { SHOP, CATEGORIES, PRODUCTS, PAYMENTS, fmtPrice, catById } from "./data.mjs";
+import { SHOP, CATEGORIES, PRODUCTS, PAYMENTS, fmtPrice, catById, monthly } from "./data.mjs";
 
 /* ---------- Ridgeline: the one drawing used everywhere ---------- */
 export const RIDGE_D = "M0 96 L70 90 L140 72 L196 80 L262 48 L318 60 L372 30 L428 54 L470 45 L540 76 L612 63 L684 86 L758 57 L812 24 L852 38 L902 14 L962 50 L1012 41 L1082 72 L1150 59 L1212 78 L1272 50 L1332 65 L1392 53 L1440 64";
@@ -99,7 +99,7 @@ export function productCard(p, { eager = false } = {}) {
     <h3 class="card__title"><a href="product-${p.slug}.html">${p.name}</a></h3>
     ${p.rating ? `<p class="card__rating">${stars(p.rating)}<span>${p.rating} · ${p.reviews} sharh</span></p>` : ""}
     <p class="card__price"><b>${fmtPrice(p.price)}</b>${p.old ? `<s aria-label="Eski narx">${fmtPrice(p.old)}</s>` : ""}</p>
-    <p class="card__inst">Oyiga [X] so'mdan</p>
+    <p class="card__inst">Oyiga ${monthly(p.price)}dan</p>
     <button class="btn btn--ink btn--block" type="button" data-add="${p.id}">${icon("cart")}<span>Savatga</span></button>
   </div>
 </article>`;
@@ -218,7 +218,6 @@ export function footer() {
       <div class="socials">
         <a href="${SHOP.instagram}" target="_blank" rel="noopener" aria-label="Instagram ${SHOP.handle}">${icon("instagram")}</a>
         <a href="${SHOP.telegram}" target="_blank" rel="noopener" aria-label="Telegram ${SHOP.handle}">${icon("telegram")}</a>
-        <span class="socials__missing" title="YouTube manzili berilmagan">${icon("youtube")}<small>[YOUTUBE MANZILI]</small></span>
       </div>
     </div>
     <nav class="cell" aria-label="Katalog"><h2 class="lbl">Katalog</h2><ul>
@@ -233,7 +232,7 @@ export function footer() {
     <nav class="cell" aria-label="Kompaniya"><h2 class="lbl">Kompaniya</h2><ul>
       <li><a href="about.html">Biz haqimizda</a></li>
       <li><a href="kontaktlar.html">Kontaktlar</a></li>
-      <li><a href="https://uzum.uz" target="_blank" rel="noopener">Uzum Market'dagi do'kon</a> <small class="ph">[HAVOLA]</small></li>
+      <li><a href="https://uzum.uz" target="_blank" rel="noopener">Uzum Market'dagi do'kon</a></li>
       <li><a href="oferta.html">Ommaviy oferta</a></li>
     </ul></nav>
   </div>
@@ -285,4 +284,4 @@ export function pageHero({ eyebrow = "", title, lead = "", crumbs = [], sheet = 
 </section>`;
 }
 
-export { SHOP, CATEGORIES, PRODUCTS, PAYMENTS, fmtPrice, catById };
+export { SHOP, CATEGORIES, PRODUCTS, PAYMENTS, fmtPrice, catById, monthly };
