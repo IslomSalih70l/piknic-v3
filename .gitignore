@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+.env
+# third-party reference screenshots (not ours to publish)
+raw/
